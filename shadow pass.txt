@@ -1,0 +1,148 @@
+LIVEKIT_URL=wss://shadow-3ms9ehfn.livekit.cloud
+LIVEKIT_API_KEY=APIPtXAmnbaBgSQ
+LIVEKIT_API_SECRET=63oSE8nPz0ENYc7w2y6GqLd0Qcrn5yhIIubqa0dMysH
+
+AIzaSyAvrP-xZUD51_OxHtx2-6VI64qXPQ3glF4
+
+
+chatgpt code_111111111111111111111111111111111111111111111111111111111111111111111111111
+from dotenv import load_dotenv
+from prompt import AGENT_INSTRUCTION, AGENT_RESPONSE
+from livekit import agents
+from livekit.agents import AgentSession, Agent, RoomInputOptions
+from livekit.plugins import google, noise_cancellation
+import logging
+
+load_dotenv(".env.local")
+
+# Silence unnecessary warnings
+logging.getLogger("livekit.plugins.google").setLevel(logging.ERROR)
+
+class Assistant(agents.Agent):
+    def __init__(self) -> None:
+        super().__init__(instructions=AGENT_INSTRUCTION)
+
+async def entrypoint(ctx: agents.JobContext):
+    llm = google.beta.realtime.RealtimeModel(
+        model="gemini-2.0-flash-exp",
+        voice="Puck",
+        temperature=0.8,
+        instructions=AGENT_INSTRUCTION,
+    )
+
+    session = AgentSession(llm=llm)
+
+    await session.start(
+        room=ctx.room,
+        agent=Assistant(),
+        room_input_options=RoomInputOptions(
+            noise_cancellation=noise_cancellation.BVC(),
+        ),
+    )
+
+    # Prevent repeated playback loops
+    await session.stop_generating()
+    await session.generate_reply(instructions=AGENT_RESPONSE)
+
+if __name__ == "__main__":
+    agents.cli.run_app(agents.WorkerOptions(entrypoint_fnc=entrypoint))
+
+
+
+
+coach code _1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+from dotenv import load_dotenv
+from prompt import AGENT_INSTRUCTION,AGENT_RESPONSE
+load_dotenv()
+from livekit import agents
+from livekit.agents import AgentSession, Agent, RoomInputOptions
+from livekit.plugins import (
+    google,
+    noise_cancellation,
+)
+
+load_dotenv(".env.local")
+
+
+class Assistant(Agent):
+    def __init__(self) -> None:
+        super().__init__(instructions=AGENT_INSTRUCTION)
+
+
+async def entrypoint(ctx: agents.JobContext):
+    session = AgentSession(
+    llm=google.beta.realtime.RealtimeModel(
+        model="gemini-2.0-flash-exp",
+        voice="Puck",
+        temperature=0.8,
+        instructions=AGENT_INSTRUCTION,
+    )
+)
+
+    await session.start(
+        room=ctx.room,
+        agent=Assistant(),
+        room_input_options=RoomInputOptions(
+            # For telephony applications, use `BVCTelephony` instead for best results
+            noise_cancellation=noise_cancellation.BVC(),
+        ),
+    )
+
+    await session.generate_reply(
+        instructions=AGENT_RESPONSE
+    )
+
+
+if __name__ == "__main__":
+    agents.cli.run_app(agents.WorkerOptions(entrypoint_fnc=entrypoint))
+
+
+
+
+
+chatgpt code_222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222
+
+from dotenv import load_dotenv
+from prompt import AGENT_INSTRUCTION,AGENT_RESPONSE
+load_dotenv()
+from livekit import agents
+from livekit.agents import AgentSession, Agent, RoomInputOptions
+from livekit.plugins import (
+    google,
+    noise_cancellation,
+)
+
+load_dotenv(".env.local")
+
+
+class Assistant(Agent):
+    def __init__(self) -> None:
+        super().__init__(instructions=AGENT_INSTRUCTION)
+
+
+async def entrypoint(ctx: agents.JobContext):
+    session = AgentSession(
+    llm=google.beta.realtime.RealtimeModel(
+        model="gemini-2.0-flash-exp",
+        voice="Puck",
+        temperature=0.8,
+        instructions=AGENT_INSTRUCTION,
+    )
+)
+
+    await session.start(
+        room=ctx.room,
+        agent=Assistant(),
+        room_input_options=RoomInputOptions(
+            # For telephony applications, use `BVCTelephony` instead for best results
+            noise_cancellation=noise_cancellation.BVC(),
+        ),
+    )
+
+    await session.generate_reply(
+        instructions=AGENT_RESPONSE
+    )
+
+
+if __name__ == "__main__":
+    agents.cli.run_app(agents.WorkerOptions(entrypoint_fnc=entrypoint))
